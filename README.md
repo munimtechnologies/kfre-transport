@@ -21,6 +21,7 @@ unchanged, and each study is graded against its frozen pre-registration:
 | Simulation v1 (site-level) | S1-S7 (2026-11-16) | **7 of 7 passed** | [findings/sim-v1-and-power-results-2026-12-02.md](findings/sim-v1-and-power-results-2026-12-02.md) |
 | Simulation v2 (person-level, whole analysis) | P1-P7 (2026-11-19) | **4 of 7 passed** (P1 and P6 on coverage, P4) | [findings/sim2-results-2026-12-02.md](findings/sim2-results-2026-12-02.md) |
 | Power table | design note (2026-11-17) | exact: 10 / 55 / 224 sites (hand: 13 / 58 / ~232) | [findings/sim-v1-and-power-results-2026-12-02.md](findings/sim-v1-and-power-results-2026-12-02.md) |
+| Simulation v3 (does the risk-scale correction work?) | Q1-Q7 (2026-12-02) | **filed, not run yet** | [findings/sim3-prereg-2026-12-02.md](findings/sim3-prereg-2026-12-02.md) |
 
 - **NHANES (H1-H4 all passed).** Under the testing rates measured in insured US adults with CKD
   (63% with diabetes, 25% without), only 47.3% (95% CI 43.8-50.8%) of US adults with CKD G3-G4
@@ -41,6 +42,17 @@ unchanged, and each study is graded against its frozen pre-registration:
   [findings/protocol-addendum-5-2026-12-02.md](findings/protocol-addendum-5-2026-12-02.md). It adds a
   setting-specific risk-scale correction for magnitudes (checked first in a pre-registered sim3),
   publicly corrects addendum 3, and fixes the six-cycle NHANES re-run.
+
+## 0.2.10 (2026-12-02): simulation v3, a test of the correction
+
+`kfretransport/sim3.py` checks addendum 5's risk-scale correction before it is used on any real
+data. It builds the calibration curve (mean and SD of the estimate at true theta 0.15 to 0.75)
+with sim2's own generator, corrects every replicate, and asks whether the corrected 95% intervals
+cover the truth 85-99% of the time at theta 0.69 and 0.30 and at twice the baseline risk. Two
+extra arms show where the correction should **not** work, and say so in advance: a wider spread
+of hidden risk than the calibration assumes (T69G), and death tied to the same hidden risk (TD).
+Pre-registration: [findings/sim3-prereg-2026-12-02.md](findings/sim3-prereg-2026-12-02.md).
+Replicates are seeded by (seed, scenario, index), so `--workers` does not change any number.
 
 ## Why this question
 
@@ -135,6 +147,7 @@ analysis: [findings/protocol-addendum-2-2026-11-17.md](findings/protocol-addendu
 | `kfretransport/nested.py` | within-site nested-window design | unit tests |
 | `kfretransport/sim.py` | synthetic multi-site study (4 scenarios) | property tests; **run and graded 2026-12-02 (7/7)** |
 | `kfretransport/sim2.py` | person-level simulation of the whole analysis | unit tests; **run and graded 2026-12-02 (4/7)** |
+| `kfretransport/sim3.py` | checks addendum 5's risk-scale correction (calibration curve, corrected intervals) | hand-worked unit tests; filed 2026-12-02 |
 | `kfretransport/nhanes.py` | applies US testing patterns to NHANES, where everyone has a uACR | hand-worked unit tests; **v1 run and graded 2026-12-02 (4/4)**; six-cycle v2 filed |
 | `kfretransport/albuminuria.py` | estimated uACR from a urine protein-to-creatinine ratio (Sumida et al. 2020), sensitivity analysis only | tests against five reported figures |
 | `kfretransport/conceptsets.py` | LOINC / SNOMED / ICD10CM / UCUM concept sets | checked 2026-11-16 against tx.fhir.org |
@@ -147,6 +160,7 @@ NHANES files and needs pandas to read them).
 python -m unittest discover -v
 python -m kfretransport.sim --k 200 --n 10000 --seed 20261116 --out-dir out
 python -m kfretransport.sim2 --reps 200 --n 20000 --seed 20261119 --out-dir out
+python -m kfretransport.sim3 --workers 3 --out-dir out
 python -m kfretransport.nhanes --data-dir nhanes-data --out-dir out
 python -m kfretransport.omop --cdm-dir path/to/omop_csv --out site-a.json
 python -m kfretransport.nested --cdm-dir path/to/omop_csv --out site-a-nested.json
@@ -165,6 +179,7 @@ python -m kfretransport.power --theta 0.3 0.69 --site-variance 0.02 --tau2 0.05 
 - [protocol-addendum-4](findings/protocol-addendum-4-2026-11-24.md): held-out transport test.
 - [protocol-addendum-5](findings/protocol-addendum-5-2026-12-02.md): risk-scale correction,
   correction to addendum 3, six-cycle NHANES re-run.
+- [sim3-prereg](findings/sim3-prereg-2026-12-02.md): the test of addendum 5's correction (Q1-Q7).
 - [sim-prereg-v1](findings/sim-prereg-v1-2026-11-16.md), [sim2-prereg](findings/sim2-prereg-2026-11-19.md),
   [nhanes-testing-prereg-v1](findings/nhanes-testing-prereg-v1-2026-11-17.md),
   [evidence-map-prereg-v1](findings/evidence-map-prereg-v1-2026-11-17.md): graded; see above.
@@ -195,8 +210,8 @@ from KRT records, never from the ESRD diagnosis
 
 - Graded: evidence map v1 (not estimable), simulation v1 (7/7), simulation v2 (4/7), NHANES v1
   (4/4, five of six cycles), power table.
-- Filed: NHANES v2 (six cycles, code 0.2.9). Next: sim3 (the risk-scale correction of
-  addendum 5), then a dry run of the transport test on simulated sites.
+- Filed: NHANES v2 (six cycles, code 0.2.9); simulation v3 (Q1-Q7, code 0.2.10). Next: a dry run
+  of the transport test on simulated sites.
 - Not done: any real health-system data; expert review.
 
 ## Formulas and their sources
