@@ -1,0 +1,18 @@
+2026-11-29T22:04:46Z batch start; Python 3.14.4; host Inspiron; nproc 4
+2026-11-29T22:04:47Z kfre-power-v1 start
+2026-11-29T22:05:21Z kfre-power-v1 run-01 rc=0 seconds=27
+2026-11-29T23:24:55Z kfre-power-v1 run-02 rc=0 seconds=4774
+2026-11-29T23:24:55Z kfre-power-v1 finished: ok
+2026-11-29T23:24:56Z kfre-nhanes-v1 start
+2026-11-29T23:24:58Z kfre-nhanes-v1 run-01 rc=0 seconds=1
+2026-11-29T23:30:01Z kfre-nhanes-v1 run-02 rc=0 seconds=303
+2026-11-29T23:30:01Z kfre-nhanes-v1 finished: ok
+2026-11-29T23:30:01Z kfre-sim2-v1 start
+2026-11-29T23:30:11Z kfre-sim2-v1 run-01 rc=0 seconds=8
+2026-11-30T10:16:11Z kfre-sim2-v1 run-02 rc=0 seconds=38760
+2026-11-30T10:16:11Z kfre-sim2-v1 finished: ok
+2026-11-30T10:16:11Z kfre-sim-v1 start
+2026-11-30T10:16:16Z kfre-sim-v1 run-01 rc=0 seconds=4
+2026-11-30T11:59:04Z kfre-sim-v1 run-02 rc=0 seconds=6168
+2026-11-30T11:59:04Z kfre-sim-v1 finished: ok
+2026-11-30T11:59:05Z batch end

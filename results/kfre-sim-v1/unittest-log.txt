@@ -1,0 +1,42 @@
+test_albuminuria (kfretransport.test_equations.TestCategories.test_albuminuria) ... ok
+test_gfr (kfretransport.test_equations.TestCategories.test_gfr) ... ok
+test_2009_female_black_factors (kfretransport.test_equations.TestEgfr.test_2009_female_black_factors) ... ok
+test_2009_male_at_kappa (kfretransport.test_equations.TestEgfr.test_2009_male_at_kappa) ... ok
+test_2021_female_60_scr1 (kfretransport.test_equations.TestEgfr.test_2021_female_60_scr1) ... ok
+test_2021_female_at_kappa_is_male_times_1012 (kfretransport.test_equations.TestEgfr.test_2021_female_at_kappa_is_male_times_1012) ... ok
+test_2021_male_at_kappa (kfretransport.test_equations.TestEgfr.test_2021_male_at_kappa) ... ok
+test_bad_input (kfretransport.test_equations.TestEgfr.test_bad_input) ... ok
+test_higher_creatinine_lowers_egfr (kfretransport.test_equations.TestEgfr.test_higher_creatinine_lowers_egfr) ... ok
+test_unit_conversion (kfretransport.test_equations.TestEgfr.test_unit_conversion) ... ok
+test_acr_must_be_positive (kfretransport.test_equations.TestKfre.test_acr_must_be_positive) ... ok
+test_linear_predictor_hand_case (kfretransport.test_equations.TestKfre.test_linear_predictor_hand_case) ... ok
+test_lp_zero_gives_one_minus_baseline (kfretransport.test_equations.TestKfre.test_lp_zero_gives_one_minus_baseline) ... ok
+test_monotone (kfretransport.test_equations.TestKfre.test_monotone) ... ok
+test_risk_hand_case_north_america (kfretransport.test_equations.TestKfre.test_risk_hand_case_north_america) ... ok
+test_calibration_in_the_large (kfretransport.test_metrics.TestCalibration.test_calibration_in_the_large) ... ok
+test_flattened_two_groups (kfretransport.test_metrics.TestCalibration.test_flattened_two_groups) ... ok
+test_perfect_two_groups (kfretransport.test_metrics.TestCalibration.test_perfect_two_groups) ... ok
+test_exact_line (kfretransport.test_metrics.TestMetaRegression.test_exact_line) ... ok
+test_excess_heterogeneity (kfretransport.test_metrics.TestMetaRegression.test_excess_heterogeneity) ... ok
+test_needs_spread (kfretransport.test_metrics.TestMetaRegression.test_needs_spread) ... ok
+test_no_excess_heterogeneity (kfretransport.test_metrics.TestMetaRegression.test_no_excess_heterogeneity) ... ok
+test_dl_heterogeneous (kfretransport.test_metrics.TestPooling.test_dl_heterogeneous) ... ok
+test_dl_homogeneous (kfretransport.test_metrics.TestPooling.test_dl_homogeneous) ... ok
+test_dl_two_sites_has_no_pi (kfretransport.test_metrics.TestPooling.test_dl_two_sites_has_no_pi) ... ok
+test_brier (kfretransport.test_metrics.TestSimpleMetrics.test_brier) ... ok
+test_c_statistic (kfretransport.test_metrics.TestSimpleMetrics.test_c_statistic) ... ok
+test_oe (kfretransport.test_metrics.TestSimpleMetrics.test_oe) ... ok
+test_t975 (kfretransport.test_metrics.TestSimpleMetrics.test_t975) ... ok
+test_counts_and_imputation (kfretransport.test_sim.TestAnalyzeSite.test_counts_and_imputation) ... ok
+test_nobody_untested (kfretransport.test_sim.TestAnalyzeSite.test_nobody_untested) ... ok
+test_deterministic (kfretransport.test_sim.TestSimulateSite.test_deterministic) ... ok
+test_shape_and_ranges (kfretransport.test_sim.TestSimulateSite.test_shape_and_ranges) ... ok
+test_testing_logit_extremes (kfretransport.test_sim.TestSimulateSite.test_testing_logit_extremes) ... ok
+test_replicate_keys (kfretransport.test_sim.TestStudy.test_replicate_keys) ... ok
+test_small_study_runs_and_grades (kfretransport.test_sim.TestStudy.test_small_study_runs_and_grades) ... ok
+test_summarize_skips_unanalysed (kfretransport.test_sim.TestStudy.test_summarize_skips_unanalysed) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 2.124s
+
+OK

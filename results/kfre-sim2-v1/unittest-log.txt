@@ -1,0 +1,47 @@
+test_bad_parameters (kfretransport.test_sim2.TestGenerator.test_bad_parameters) ... ok
+test_outcomes_are_well_formed (kfretransport.test_sim2.TestGenerator.test_outcomes_are_well_formed) ... ok
+test_recency_without_selection (kfretransport.test_sim2.TestGenerator.test_recency_without_selection) ... ok
+test_scenarios_theta (kfretransport.test_sim2.TestGenerator.test_scenarios_theta) ... ok
+test_threshold_shares (kfretransport.test_sim2.TestGenerator.test_threshold_shares) ... ok
+test_death_is_competing_not_censoring (kfretransport.test_sim2.TestHandSite.test_death_is_competing_not_censoring) ... ok
+test_rows (kfretransport.test_sim2.TestHandSite.test_rows) ... ok
+test_site (kfretransport.test_sim2.TestHandSite.test_site) ... ok
+test_small_replicate_is_deterministic (kfretransport.test_sim2.TestReplicate.test_small_replicate_is_deterministic) ... ok
+test_chi2 (kfretransport.test_sim2.TestSummary.test_chi2) ... ok
+test_grade (kfretransport.test_sim2.TestSummary.test_grade) ... ok
+test_summarize (kfretransport.test_sim2.TestSummary.test_summarize) ... ok
+test_cli (kfretransport.test_nested.TestCohortPath.test_cli) ... ok
+test_merging (kfretransport.test_nested.TestCohortPath.test_merging) ... ok
+test_needs_two_windows (kfretransport.test_nested.TestCohortPath.test_needs_two_windows) ... ok
+test_public_report_masks (kfretransport.test_nested.TestCohortPath.test_public_report_masks) ... ok
+test_three_bands_no_merging (kfretransport.test_nested.TestCohortPath.test_three_bands_no_merging) ... ok
+test_bad_bands (kfretransport.test_nested.TestCurve.test_bad_bands) ... ok
+test_bands_add_up_to_the_tested_curve (kfretransport.test_nested.TestCurve.test_bands_add_up_to_the_tested_curve) ... ok
+test_first_band_is_tested_factor (kfretransport.test_nested.TestCurve.test_first_band_is_tested_factor) ... ok
+test_no_selection_gives_one (kfretransport.test_nested.TestCurve.test_no_selection_gives_one) ... ok
+test_order_follows_sign_of_theta (kfretransport.test_nested.TestCurve.test_order_follows_sign_of_theta) ... ok
+test_upper_tail_band_is_finite (kfretransport.test_nested.TestCurve.test_upper_tail_band_is_finite) ... ok
+test_whole_range_is_one (kfretransport.test_nested.TestCurve.test_whole_range_is_one) ... ok
+test_bad_input (kfretransport.test_nested.TestFit.test_bad_input) ... ok
+test_consistency (kfretransport.test_nested.TestFit.test_consistency) ... ok
+test_recovers_theta_one_site (kfretransport.test_nested.TestFit.test_recovers_theta_one_site) ... ok
+test_recovers_theta_two_sites_own_intercepts (kfretransport.test_nested.TestFit.test_recovers_theta_two_sites_own_intercepts) ... ok
+test_illustration_by_hand (kfretransport.test_nested.TestInformation.test_illustration_by_hand) ... ok
+test_sites_add (kfretransport.test_nested.TestInformation.test_sites_add) ... ok
+test_two_equal_bands (kfretransport.test_nested.TestInformation.test_two_equal_bands) ... ok
+test_bad_windows (kfretransport.test_nested.TestPoisson.test_bad_windows) ... ok
+test_no_link_to_risk_gives_one (kfretransport.test_nested.TestPoisson.test_no_link_to_risk_gives_one) ... ok
+test_recent_band_is_riskier (kfretransport.test_nested.TestPoisson.test_recent_band_is_riskier) ... ok
+test_short_window_limit (kfretransport.test_nested.TestPoisson.test_short_window_limit) ... ok
+test_first_band_is_mills (kfretransport.test_nested.TestScore.test_first_band_is_mills) ... ok
+test_hand_values (kfretransport.test_nested.TestScore.test_hand_values) ... ok
+test_is_derivative_of_log_band (kfretransport.test_nested.TestScore.test_is_derivative_of_log_band) ... ok
+test_bands_and_fit (kfretransport.test_nested.TestSplitAndFit.test_bands_and_fit) ... ok
+test_different_cohorts (kfretransport.test_nested.TestSplitAndFit.test_different_cohorts) ... ok
+test_not_nested (kfretransport.test_nested.TestSplitAndFit.test_not_nested) ... ok
+test_split (kfretransport.test_nested.TestSplitAndFit.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 6.965s
+
+OK

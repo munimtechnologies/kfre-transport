@@ -1,0 +1,77 @@
+{
+ "study": "NHANES uACR testing-policy study v1 (pre-registration findings/nhanes-testing-prereg-v1-2026-11-17.md)",
+ "graded": "2026-12-02",
+ "made_with": "AI agents (Claude) working in the name of MV2 of Munim, Inc.; no human expert has reviewed it",
+ "licence": "CC BY 4.0",
+ "raw_output": "results/kfre-nhanes-v1/nhanes-results.json",
+ "code": "kfretransport/nhanes.py version 0.2.2 (tag v0.2.2), run 2026-11-29 on Python 3.14.4 + pandas 3.1.1 (pre-registered container: python:3.12)",
+ "cohort": {
+  "n_unweighted": 1909,
+  "cycles_contributing": ["2009-2010", "2011-2012", "2013-2014", "2015-2016", "2017-2018"],
+  "cycles_missing": ["2007-2008"],
+  "why_missing": "ALB_CR_E (2007-2008) has no URDACT column (only URXUMA and URXUCR), so v0.2.2 excluded every 2007-2008 adult as no_uacr",
+  "weight_divisor_used": 6,
+  "weight_divisor_correct_for_5_cycles": 5,
+  "count_correction_factor": 1.2,
+  "deaths_linked": 561,
+  "kidney_cause_deaths": 19,
+  "diagnosed_diabetes_share": 0.3082,
+  "diagnosed_hypertension_share": 0.7438,
+  "high_risk_share_kfre5_ge_5pct": 0.1127,
+  "high_risk_share_kfre5_ge_3pct": 0.1547
+ },
+ "grades": {
+  "H1": {"prediction": "P1 selection_ratio > 1 with 95% CI lower bound > 1 (prior guess 1.05-1.35)",
+         "estimate": 1.1303, "ci95": [1.0484, 1.2122], "result": "PASS"},
+  "H2": {"prediction": "P1 high_scored_share (5%) < 0.60 (prior guess about 0.45)",
+         "estimate": 0.4729, "ci95": [0.4381, 0.5077], "result": "PASS"},
+  "H3": {"prediction": "P1 tested_all_ratio > 1 with 95% CI excluding 1",
+         "estimate": 1.2049, "ci95": [1.1032, 1.3066], "result": "PASS"},
+  "H4": {"prediction": "P2 high_scored_share (5%) >= 0.85",
+         "estimate": 0.9326, "ci95": [0.8964, 0.9687], "result": "PASS"}
+ },
+ "high_scored_share_5pct_by_policy": {
+  "P0 universal": 1.0,
+  "P1 US claims (63% with diabetes, 25% without)": 0.4729,
+  "P2 guideline (diabetes or hypertension)": 0.9326,
+  "P3 diabetes only": 0.5866
+ },
+ "high_scored_share_5pct_by_policy_percent": {
+  "P0 universal": 100.0,
+  "P1 US claims (63% with diabetes, 25% without)": 47.29,
+  "P2 guideline (diabetes or hypertension)": 93.26,
+  "P3 diabetes only": 58.66
+ },
+ "imputation_P1": {
+  "imputation_ratio": 0.8740,
+  "imputation_ratio_uniform": 0.7733,
+  "selection_ratio": 1.1303,
+  "note": "cell-mean imputation of log uACR under-states the untested group's mean 5-year KFRE even under random testing (0.773, Jensen); US-style selective testing raises the imputed risk by 13% relative to that reference"
+ },
+ "q_curve_no_diabetes_testing_rate": {
+  "q": [0.05, 0.10, 0.25, 0.50, 0.75, 1.0],
+  "selection_ratio": [1.2143, 1.1915, 1.1303, 1.0452, 0.9512, 0.7826],
+  "high_scored_share_5pct": [0.3902, 0.4109, 0.4729, 0.5763, 0.6796, 0.7830],
+  "tested_all_ratio": [1.5018, 1.3983, 1.2049, 1.0476, 0.9667, 0.9173]
+ },
+ "unscored_high_risk_adults": {
+  "as_output_by_v0.2.2": {
+   "P1@5%": {"est": 584343, "ci95": [478688, 689998]},
+   "P1@3%": {"est": 828735, "ci95": [709578, 947892]},
+   "weighted_adults_cohort": 9834735
+  },
+  "corrected_x1.2_annual_average_2009_2018": {
+   "P1@5%": {"est": 701212, "ci95": [574426, 827998]},
+   "P1@3%": {"est": 994482, "ci95": [851493, 1137470]},
+   "P2@5%": {"est": 89676, "ci95": [38545, 140807]},
+   "P3@5%": {"est": 549945, "ci95": [390983, 708906]},
+   "weighted_adults_cohort": 11801682
+  },
+  "correction_note": "the counts are survey-weighted sums with weights WTMEC2YR/6 over 5 contributing cycles; the 5-cycle annual average needs WTMEC2YR/5, so counts and their CIs are multiplied by 6/5. Shares and ratios (H1-H4) do not depend on this scale."
+ },
+ "kidney_cause_deaths_exploratory": {
+  "P1 share of kidney-cause deaths among the would-be untested": 0.4730,
+  "ci95": [0.3677, 0.5782],
+  "n_kidney_deaths": 19
+ }
+}

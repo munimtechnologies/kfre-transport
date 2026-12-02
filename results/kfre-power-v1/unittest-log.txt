@@ -1,0 +1,37 @@
+test_information_two_point_design (kfretransport.test_power.TestAnalyticPower.test_information_two_point_design) ... ok
+test_linear_never_beats_curve (kfretransport.test_power.TestAnalyticPower.test_linear_never_beats_curve) ... ok
+test_monotone (kfretransport.test_power.TestAnalyticPower.test_monotone) ... ok
+test_null_power_is_alpha (kfretransport.test_power.TestAnalyticPower.test_null_power_is_alpha) ... ok
+test_power_hand_value (kfretransport.test_power.TestAnalyticPower.test_power_hand_value) ... ok
+test_small_theta_matches_information (kfretransport.test_power.TestAnalyticPower.test_small_theta_matches_information) ... ok
+test_decreasing_in_rate (kfretransport.test_power.TestMills.test_decreasing_in_rate) ... ok
+test_hand_values (kfretransport.test_power.TestMills.test_hand_values) ... ok
+test_is_derivative_of_log_curve (kfretransport.test_power.TestMills.test_is_derivative_of_log_curve) ... ok
+test_deterministic (kfretransport.test_power.TestMonteCarlo.test_deterministic) ... ok
+test_matches_analytic (kfretransport.test_power.TestMonteCarlo.test_matches_analytic) ... ok
+test_null_rejection_near_alpha (kfretransport.test_power.TestMonteCarlo.test_null_rejection_near_alpha) ... ok
+test_bracket (kfretransport.test_power.TestSitesNeeded.test_bracket) ... ok
+test_errors (kfretransport.test_power.TestSitesNeeded.test_errors) ... ok
+test_linear_needs_at_least_as_many (kfretransport.test_power.TestSitesNeeded.test_linear_needs_at_least_as_many) ... ok
+test_none_when_too_few (kfretransport.test_power.TestSitesNeeded.test_none_when_too_few) ... ok
+test_table_and_main (kfretransport.test_power.TestSitesNeeded.test_table_and_main) ... ok
+test_errors (kfretransport.test_selection.TestCurve.test_errors) ... ok
+test_hand_value_half (kfretransport.test_selection.TestCurve.test_hand_value_half) ... ok
+test_hand_values_table (kfretransport.test_selection.TestCurve.test_hand_values_table) ... ok
+test_log_slope (kfretransport.test_selection.TestCurve.test_log_slope) ... ok
+test_monotone_in_rate (kfretransport.test_selection.TestCurve.test_monotone_in_rate) ... ok
+test_no_selection_is_one (kfretransport.test_selection.TestCurve.test_no_selection_is_one) ... ok
+test_theta_roundtrip_and_scream (kfretransport.test_selection.TestCurve.test_theta_roundtrip_and_scream) ... ok
+test_total_identity (kfretransport.test_selection.TestCurve.test_total_identity) ... ok
+test_flat_sites_give_theta_near_zero (kfretransport.test_selection.TestFit.test_flat_sites_give_theta_near_zero) ... ok
+test_main_runs (kfretransport.test_selection.TestFit.test_main_runs) ... ok
+test_recovers_exact_curve (kfretransport.test_selection.TestFit.test_recovers_exact_curve) ... ok
+test_common_outcome_is_attenuated (kfretransport.test_selection.TestRiskScale.test_common_outcome_is_attenuated) ... ok
+test_no_correlation_is_one (kfretransport.test_selection.TestRiskScale.test_no_correlation_is_one) ... ok
+test_quadrature_share_and_identity (kfretransport.test_selection.TestRiskScale.test_quadrature_share_and_identity) ... ok
+test_rare_outcome_matches_closed_form (kfretransport.test_selection.TestRiskScale.test_rare_outcome_matches_closed_form) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 25.271s
+
+OK

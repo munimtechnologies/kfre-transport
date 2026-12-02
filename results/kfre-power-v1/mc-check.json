@@ -1,0 +1,92 @@
+[
+ {
+  "k": 20,
+  "theta": 0.15,
+  "site_variance": 0.02,
+  "tau2": 0.0,
+  "rates": [
+   0.1,
+   0.7
+  ],
+  "info_theta0": 131.65172533627785,
+  "analytic_curve": 0.392596839147645,
+  "analytic_linear": 0.3849990622059759,
+  "monte_carlo_curve": 0.3875,
+  "mc_reps": 2000
+ },
+ {
+  "k": 55,
+  "theta": 0.3,
+  "site_variance": 0.02,
+  "tau2": 0.05,
+  "rates": [
+   0.1,
+   0.7
+  ],
+  "info_theta0": 95.3726223848922,
+  "analytic_curve": 0.8023413017155929,
+  "analytic_linear": 0.7933747542239705,
+  "monte_carlo_curve": 0.8135,
+  "mc_reps": 2000
+ },
+ {
+  "k": 13,
+  "theta": 0.69,
+  "site_variance": 0.02,
+  "tau2": 0.05,
+  "rates": [
+   0.1,
+   0.7
+  ],
+  "info_theta0": 26.199765528249323,
+  "analytic_curve": 0.8889547405504534,
+  "analytic_linear": 0.8793037484564277,
+  "monte_carlo_curve": 0.879,
+  "mc_reps": 2000
+ },
+ {
+  "k": 84,
+  "theta": 0.2,
+  "site_variance": 0.02,
+  "tau2": 0.05,
+  "rates": [
+   0.1,
+   0.7
+  ],
+  "info_theta0": 143.3564215943721,
+  "analytic_curve": 0.6444982139449323,
+  "analytic_linear": 0.6351850322872009,
+  "monte_carlo_curve": 0.648,
+  "mc_reps": 2000
+ },
+ {
+  "k": 84,
+  "theta": 0.0,
+  "site_variance": 0.02,
+  "tau2": 0.05,
+  "rates": [
+   0.1,
+   0.7
+  ],
+  "info_theta0": 143.3564215943721,
+  "analytic_curve": 0.050000000000000086,
+  "analytic_linear": 0.050000000000000086,
+  "monte_carlo_curve": 0.0485,
+  "mc_reps": 2000
+ },
+ {
+  "k": 10,
+  "theta": 0.3,
+  "site_variance": 0.01,
+  "tau2": 0.0,
+  "rates": [
+   0.1,
+   0.7
+  ],
+  "info_theta0": 149.71695682504378,
+  "analytic_curve": 0.9409827536743801,
+  "analytic_linear": 0.9349491843809801,
+  "monte_carlo_curve": 0.9355,
+  "mc_reps": 2000
+ }
+]
