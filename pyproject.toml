@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kfretransport"
-version = "0.2.7"
+version = "0.2.9"
 description = "Open, tested KFRE/eGFR equations, calibration metrics (including competing-risk O/E with a delta-method variance), multi-site pooling with small-cell masking, a closed-form selection-calibration curve with multi-site power calculations, a transport formula with a held-out test, a within-site nested-window design, an OMOP CDM cohort builder, pre-registered simulations (site-level and person-level) and a pre-registered NHANES study of informative uACR testing (research only, not medical advice)"
 readme = "README.md"
 license = {text = "Apache-2.0"}

@@ -5,8 +5,9 @@ import math
 import unittest
 
 from kfretransport.equations import egfr_ckdepi_2021, kfre4
-from kfretransport.nhanes import (_num, jackknife, make_row, parse_mortality_line,
-                                  policy_estimates, policy_prob)
+from kfretransport.nhanes import (_num, describe_cycles, jackknife, make_row,
+                                  parse_mortality_line, policy_estimates, policy_prob,
+                                  uacr_of)
 
 NAN = float("nan")
 BASE = {"SEQN": 41475.0, "RIDAGEYR": 70.0, "RIAGENDR": 1.0, "RIDEXPRG": NAN,
@@ -34,6 +35,7 @@ class TestMakeRow(unittest.TestCase):
         self.assertTrue(row["dm"])
         self.assertFalse(row["htn"])
         self.assertTrue(row["male"])
+        self.assertFalse(row["acr_computed"])
         self.assertAlmostEqual(row["kfre5"], kfre4(70.0, True, egfr, 300.0, 5), places=12)
         self.assertAlmostEqual(row["kfre2"], kfre4(70.0, True, egfr, 300.0, 2), places=12)
 
@@ -44,10 +46,37 @@ class TestMakeRow(unittest.TestCase):
                  (rec(WTMEC2YR=5.397605e-79), "no_exam_weight"),   # SAS XPORT zero
                  (rec(LBXSCR=NAN), "no_creatinine"),
                  (rec(URDACT=None), "no_uacr"),
+                 (rec(URDACT=None, URXUMA=30.0, URXUCR=NAN), "no_uacr"),
+                 (rec(URDACT=NAN, URXUMA=None, URXUCR=10.0), "no_uacr"),
                  (rec(LBXSCR=0.8, RIDAGEYR=40.0), "egfr_not_15_to_59"),
                  (rec(LBXSCR=8.0), "egfr_not_15_to_59")]
         for r, expected in cases:
             self.assertEqual(make_row(r, 6), (None, expected))
+
+    def test_acr_computed_when_urdact_missing(self):
+        # 2007-2008 (ALB_CR_E) has only URXUMA (ug/mL = mg/L) and URXUCR (mg/dL):
+        # 100 * 30 / 10 = 300 mg/g, the same uACR as BASE, so the same KFRE.
+        self.assertEqual(uacr_of({"URXUMA": 30.0, "URXUCR": 10.0}), (300.0, True))
+        self.assertEqual(uacr_of({"URDACT": 12.5, "URXUMA": 30.0, "URXUCR": 10.0}), (12.5, False))
+        self.assertEqual(uacr_of({"URDACT": NAN, "URXUMA": 5.397605e-79, "URXUCR": 10.0}),
+                         (None, False))
+        row, why = make_row(rec(URDACT=None, URXUMA=30.0, URXUCR=10.0), 6, "2007-2008")
+        self.assertIsNone(why)
+        self.assertTrue(row["acr_computed"])
+        self.assertEqual(row["uacr"], 300.0)
+        base, _ = make_row(rec(), 6, "2007-2008")
+        self.assertAlmostEqual(row["kfre5"], base["kfre5"], places=12)
+
+    def test_describe_cycles(self):
+        # two cycles of six contribute -> weights_ok False; one computed uACR
+        rows = [{"cycle": "2009-2010", "acr_computed": False},
+                {"cycle": "2009-2010", "acr_computed": False},
+                {"cycle": "2007-2008", "acr_computed": True}]
+        d = describe_cycles(rows, 6)
+        self.assertEqual(d, {"n_by_cycle": {"2009-2010": 2, "2007-2008": 1},
+                             "cycles_contributing": 2, "weight_divisor": 6,
+                             "weights_ok": False, "acr_computed": 1})
+        self.assertTrue(describe_cycles(rows, 2)["weights_ok"])
 
     def test_num(self):
         self.assertIsNone(_num(NAN))

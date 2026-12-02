@@ -23,6 +23,14 @@ random and every number is reproducible.
 Standard errors: delete-one-PSU jackknife over NHANES masked variance units
 (SDMVSTRA, SDMVPSU); 95% CI with t on (PSUs - strata) degrees of freedom.
 
+0.2.9 (2026-12-02): the 2007-2008 file ALB_CR_E has no URDACT column, so in
+the v1 run (0.2.2) every 2007-2008 adult was dropped as "no_uacr" while the
+weights were still divided by 6 cycles. When URDACT is missing the ratio is
+now computed from URXUMA (ug/mL = mg/L) and URXUCR (mg/dL) as
+100 * URXUMA / URXUCR (mg/g), and the output reports how many ratios were
+computed and how many cycles contributed rows. See
+findings/protocol-addendum-5-2026-12-02.md.
+
 Pandas is needed only to read the SAS XPORT files; everything else is stdlib.
 Research only. Information only, not medical advice, not a medical device.
 """
@@ -44,7 +52,7 @@ NHANES_URL = "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/%s/DataFiles/%s_%s.xp
 MORT_URL = ("https://ftp.cdc.gov/pub/Health_Statistics/NCHS/datalinkage/linked_mortality/"
             "NHANES_%s_MORT_2019_PUBLIC.dat")
 KEEP = ("SEQN", "RIDAGEYR", "RIAGENDR", "RIDEXPRG", "WTMEC2YR", "SDMVSTRA", "SDMVPSU",
-        "LBXSCR", "URDACT", "DIQ010", "BPQ020")
+        "LBXSCR", "URDACT", "URXUMA", "URXUCR", "DIQ010", "BPQ020")
 US_CLAIMS_DM, US_CLAIMS_NO_DM = 0.63, 0.25
 THRESHOLDS = (0.05, 0.03)          # KDIGO 2024 practice point 2.2.1: 3-5% at 5 years
 Q_CURVE = (0.05, 0.10, 0.25, 0.50, 0.75, 1.0)
@@ -81,6 +89,18 @@ def _num(v):
     return 0.0 if abs(v) < 1e-30 else v
 
 
+def uacr_of(r):
+    """(uACR in mg/g or None, computed flag). URDACT when present; otherwise
+    100 * URXUMA (mg/L) / URXUCR (mg/dL), the only form ALB_CR_E (2007-2008) has."""
+    acr = _num(r.get("URDACT"))
+    if acr and acr > 0:
+        return acr, False
+    alb, ucr = _num(r.get("URXUMA")), _num(r.get("URXUCR"))
+    if alb and alb > 0 and ucr and ucr > 0:
+        return 100.0 * alb / ucr, True
+    return None, False
+
+
 def make_row(r, n_cycles, cycle=""):
     """One merged NHANES record -> (cohort row or None, exclusion reason or None)."""
     age = _num(r.get("RIDAGEYR"))
@@ -97,8 +117,8 @@ def make_row(r, n_cycles, cycle=""):
     scr = _num(r.get("LBXSCR"))
     if not scr or scr <= 0:
         return None, "no_creatinine"
-    acr = _num(r.get("URDACT"))
-    if not acr or acr <= 0:
+    acr, computed = uacr_of(r)
+    if acr is None:
         return None, "no_uacr"
     male = sex == 1.0
     egfr = egfr_ckdepi_2021(scr, age, not male)
@@ -106,7 +126,7 @@ def make_row(r, n_cycles, cycle=""):
         return None, "egfr_not_15_to_59"
     row = {"seqn": int(_num(r.get("SEQN")) or 0), "cycle": cycle, "w": w / n_cycles,
            "stratum": int(_num(r.get("SDMVSTRA")) or 0), "psu": int(_num(r.get("SDMVPSU")) or 0),
-           "age": age, "male": male, "egfr": egfr, "uacr": acr,
+           "age": age, "male": male, "egfr": egfr, "uacr": acr, "acr_computed": computed,
            "dm": _num(r.get("DIQ010")) == 1.0, "htn": _num(r.get("BPQ020")) == 1.0,
            "kfre5": kfre4(age, male, egfr, acr, 5, "north_america"),
            "kfre2": kfre4(age, male, egfr, acr, 2, "north_america"),
@@ -319,6 +339,19 @@ def load(data_dir):
     return records, mort
 
 
+def describe_cycles(rows, n_cycles):
+    """Rows per cycle, how many cycles contributed, and how many uACRs were
+    computed from albumin and creatinine. weights_ok is False when fewer cycles
+    contributed than the weights were divided by (then weighted counts are too
+    small by contributing / n_cycles; shares and ratios are unaffected)."""
+    by = {}
+    for r in rows:
+        by[r["cycle"]] = by.get(r["cycle"], 0) + 1
+    return {"n_by_cycle": by, "cycles_contributing": len(by), "weight_divisor": n_cycles,
+            "weights_ok": len(by) == n_cycles,
+            "acr_computed": sum(1 for r in rows if r.get("acr_computed"))}
+
+
 def analyze(records, mort):
     rows, excluded = [], {}
     for rec in records:
@@ -333,14 +366,13 @@ def analyze(records, mort):
         rows.append(row)
     W = sum(r["w"] for r in rows)
     desc = {"n_unweighted": len(rows), "weighted_adults": W,
-            "n_by_cycle": {}, "dm_share": sum(r["w"] for r in rows if r["dm"]) / W,
+            "dm_share": sum(r["w"] for r in rows if r["dm"]) / W,
             "htn_share": sum(r["w"] for r in rows if r["htn"]) / W,
             "dm_or_htn_share": sum(r["w"] for r in rows if r["dm"] or r["htn"]) / W,
             "mortality_linked": sum(1 for r in rows if r["died"] is not None),
             "deaths": sum(1 for r in rows if r["died"]),
             "kidney_deaths": sum(1 for r in rows if r["kdeath"])}
-    for r in rows:
-        desc["n_by_cycle"][r["cycle"]] = desc["n_by_cycle"].get(r["cycle"], 0) + 1
+    desc.update(describe_cycles(rows, len(CYCLES)))
     for label, sel in (("dm", lambda r: r["dm"]), ("no_dm", lambda r: not r["dm"])):
         sub = [r for r in rows if sel(r)]
         ws = sum(r["w"] for r in sub)
