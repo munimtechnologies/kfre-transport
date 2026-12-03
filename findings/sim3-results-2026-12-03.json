@@ -1,0 +1,51 @@
+{
+ "study": "Simulation v3: does protocol addendum 5's risk-scale correction restore coverage? (pre-registration findings/sim3-prereg-2026-12-02.md)",
+ "graded": "2026-12-03",
+ "made_with": "AI agents (Claude) working in the name of MV2 of Munim, Inc.; no human expert has reviewed it",
+ "licence": "CC BY 4.0",
+ "raw_output": "results/kfre-sim3-v1/sim3.json",
+ "code": "kfretransport/sim3.py 0.2.10 (tag v0.2.10, commit c05656e), run 2026-12-02 20:43-22:39 UTC on MV2's Inspiron machine with 3 workers, Python 3.14.4 (pre-registered container: python:3.12); unit tests run-01 rc 0, pool smoke test run-02 rc 0, main run-03 rc 0 in 6,938 s",
+ "graded_from": "the pre-registration prose (the code's own grades block agrees: 7 of 7 PASS)",
+ "grades": {
+  "Q1": {"prediction": "T69: mean corrected theta_W within 0.03 of 0.69 and corrected coverage 0.85-0.99",
+         "mean_corrected": 0.6920, "coverage_corrected": 0.985, "result": "PASS"},
+  "Q2": {"prediction": "T30: mean corrected theta_W within 0.03 of 0.30 and corrected coverage 0.85-0.99",
+         "mean_corrected": 0.3085, "coverage_corrected": 0.975, "result": "PASS"},
+  "Q3": {"prediction": "T69H (twice the baseline risk): mean corrected theta_W within 0.03 of 0.69 and corrected coverage 0.85-0.99",
+         "mean_corrected": 0.6925, "coverage_corrected": 0.96, "result": "PASS"},
+  "Q4": {"prediction": "T69, T30, T69H: mean corrected theta_B within 0.05 of truth and corrected coverage 0.85-0.99 in all three",
+         "T69": {"mean_corrected": 0.6861, "coverage_corrected": 0.975},
+         "T30": {"mean_corrected": 0.3073, "coverage_corrected": 0.975},
+         "T69H": {"mean_corrected": 0.6736, "coverage_corrected": 0.955}, "result": "PASS"},
+  "Q5": {"prediction": "a in the reliable range [0.70, 1.05] for at least 95% of replicates, both estimators, T69/T30/T69H",
+         "share_reliable_min": 1.0, "result": "PASS"},
+  "Q6": {"prediction": "T69G (true g 1.2, calibrated at g 0.8): mean uncorrected theta_W below T69's, and mean corrected theta_W below 0.69",
+         "uncorrected_T69G": 0.5911, "uncorrected_T69": 0.6188, "mean_corrected": 0.6611, "result": "PASS (failure of the correction predicted and seen)"},
+  "Q7": {"prediction": "TD (death tied to hidden risk): mean corrected theta_W in 0.57-0.66 and corrected coverage below 0.85",
+         "mean_corrected": 0.6247, "coverage_corrected": 0.61, "result": "PASS (failure of the correction predicted and seen)"}
+ },
+ "over_coverage_decision_rule_triggered": false,
+ "table": {
+  "columns": ["scenario", "estimator", "truth", "mean_raw", "mean_a", "mean_corrected", "coverage_raw", "coverage_plain", "coverage_corrected", "replicates"],
+  "rows": [
+   ["T69", "W", 0.69, 0.6188, 0.8942, 0.6920, 0.32, 0.97, 0.985, 200],
+   ["T30", "W", 0.30, 0.2737, 0.8870, 0.3085, 0.845, 0.955, 0.975, 200],
+   ["T69H", "W", 0.69, 0.5804, 0.8383, 0.6925, 0.0, 0.94, 0.96, 200],
+   ["T69G", "W", 0.69, 0.5911, 0.8941, 0.6611, 0.13, 0.86, 0.91, 100],
+   ["TD", "W", 0.69, 0.5592, 0.8952, 0.6247, 0.0, 0.53, 0.61, 100],
+   ["T69", "B", 0.69, 0.6359, 0.9266, 0.6861, 0.83, 0.945, 0.975, 200],
+   ["T30", "B", 0.30, 0.2770, 0.9009, 0.3073, 0.95, 0.97, 0.975, 200],
+   ["T69H", "B", 0.69, 0.5840, 0.8667, 0.6736, 0.285, 0.935, 0.955, 200],
+   ["T69G", "B", 0.69, 0.6015, 0.9251, 0.6499, 0.71, 0.91, 0.95, 100],
+   ["TD", "B", 0.69, 0.5602, 0.9223, 0.6072, 0.48, 0.78, 0.86, 100]
+  ]
+ },
+ "derived": {
+  "T69G_bias_removed_by_wrong_g_calibration_W": 0.71,
+  "T69G_bias_removed_by_wrong_g_calibration_B": 0.55,
+  "T69G_residual_relative_bias_W": -0.042,
+  "T69G_residual_relative_bias_B": -0.058,
+  "note": "bias removed = (mean_corrected - mean_raw) / (truth - mean_raw); residual relative bias = mean_corrected / truth - 1"
+ },
+ "calibration_curves": "results/kfre-sim3-v1/sim3.json, key calibration (base H0 0.04 and risk2x H0 0.08; 5 grid values x 60 replicates each)"
+}

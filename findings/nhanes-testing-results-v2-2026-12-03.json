@@ -1,0 +1,73 @@
+{
+ "study": "NHANES uACR testing-policy study, protocol-faithful six-cycle run v2 (pre-registration findings/nhanes-testing-prereg-v1-2026-11-17.md; protocol-addendum-5-2026-12-02.md section C)",
+ "graded": "2026-12-03",
+ "made_with": "AI agents (Claude) working in the name of MV2 of Munim, Inc.; no human expert has reviewed it",
+ "licence": "CC BY 4.0",
+ "raw_output": "results/kfre-nhanes-v2/nhanes-results.json",
+ "code": "kfretransport/nhanes.py version 0.2.9 (tag v0.2.9, commit 5c3b2ba), run 2026-12-02 19:58-20:01 UTC on MV2's Inspiron machine, Python 3.14.4 + pandas 3.1.1 (pre-registered container: python:3.12); unit tests run-01 rc 0 (60 tests)",
+ "cohort": {
+  "n_unweighted": 2301,
+  "cycles_contributing": ["2007-2008", "2009-2010", "2011-2012", "2013-2014", "2015-2016", "2017-2018"],
+  "n_by_cycle": {"2007-2008": 392, "2009-2010": 410, "2011-2012": 362, "2013-2014": 390, "2015-2016": 345, "2017-2018": 402},
+  "acr_computed_from_urxuma_urxucr": 392,
+  "weight_divisor": 6,
+  "weights_ok": true,
+  "weighted_adults_annual_average_2007_2018": 11471730,
+  "deaths_linked": 792,
+  "kidney_cause_deaths": 30,
+  "diagnosed_diabetes_share": 0.3047,
+  "diagnosed_hypertension_share": 0.7422,
+  "high_risk_share_kfre5_ge_5pct": 0.1152,
+  "high_risk_share_kfre5_ge_3pct": 0.1566
+ },
+ "design": {"strata": 90, "psus": 183, "df": 93, "strata_with_one_psu": 1,
+  "single_psu_note": "the jackknife skips a stratum with one PSU (its variance contribution is set to zero), so standard errors may be slightly understated; v1 had no such stratum",
+  "replicates_missing": 0, "imputation_fallbacks": 0, "imputation_no_donor": 0},
+ "grades": {
+  "H1": {"prediction": "P1 selection_ratio > 1 with 95% CI lower bound > 1 (prior guess 1.05-1.35)",
+         "estimate": 1.1212, "ci95": [1.0474, 1.1951], "result": "PASS", "v1_five_cycles": 1.1303},
+  "H2": {"prediction": "P1 high_scored_share (5%) < 0.60 (prior guess about 0.45)",
+         "estimate": 0.4705, "ci95": [0.4387, 0.5023], "result": "PASS", "v1_five_cycles": 0.4729},
+  "H3": {"prediction": "P1 tested_all_ratio > 1 with 95% CI excluding 1",
+         "estimate": 1.2045, "ci95": [1.1160, 1.2931], "result": "PASS", "v1_five_cycles": 1.2049},
+  "H4": {"prediction": "P2 high_scored_share (5%) >= 0.85",
+         "estimate": 0.9340, "ci95": [0.9015, 0.9665], "result": "PASS", "v1_five_cycles": 0.9326}
+ },
+ "any_grade_flipped_between_v1_and_v2": false,
+ "high_scored_share_5pct_by_policy": {
+  "P0 universal": 1.0,
+  "P1 US claims (63% with diabetes, 25% without)": 0.4705,
+  "P2 guideline (diabetes or hypertension)": 0.9340,
+  "P3 diabetes only": 0.5802
+ },
+ "high_scored_share_5pct_by_policy_percent": {
+  "P0 universal": 100.0,
+  "P1 US claims (63% with diabetes, 25% without)": 47.05,
+  "P2 guideline (diabetes or hypertension)": 93.40,
+  "P3 diabetes only": 58.02
+ },
+ "imputation_P1": {
+  "imputation_ratio": 0.8575, "imputation_ratio_ci95": [0.7845, 0.9305],
+  "imputation_ratio_uniform": 0.7648, "imputation_ratio_uniform_ci95": [0.7178, 0.8118],
+  "selection_ratio": 1.1212,
+  "note": "cell-mean imputation of log uACR under-states the untested group's mean 5-year KFRE even under random testing (0.765, Jensen); US-style selective testing raises the imputed risk by 12% relative to that reference"
+ },
+ "q_curve_no_diabetes_testing_rate": {
+  "q": [0.05, 0.10, 0.25, 0.50, 0.75, 1.0],
+  "selection_ratio": [1.2033, 1.1803, 1.1212, 1.0416, 0.9554, 0.8025],
+  "high_scored_share_5pct": [0.3865, 0.4075, 0.4705, 0.5754, 0.6804, 0.7853],
+  "tested_all_ratio": [1.5036, 1.3990, 1.2045, 1.0474, 0.9669, 0.9179]
+ },
+ "unscored_high_risk_adults_annual_average_2007_2018": {
+  "P1@5%": {"est": 699786, "ci95": [590137, 809436]},
+  "P1@3%": {"est": 985837, "ci95": [862043, 1109631]},
+  "P2@5%": {"est": 87228, "ci95": [42699, 131756]},
+  "P3@5%": {"est": 554762, "ci95": [416348, 693176]},
+  "note": "survey-weighted sums with WTMEC2YR/6 over the six contributing cycles, as pre-registered; no correction factor needed (v1 needed 6/5)"
+ },
+ "kidney_cause_deaths_exploratory": {
+  "P1 share of kidney-cause deaths among the would-be untested": 0.5443,
+  "ci95": [0.4533, 0.6353],
+  "n_kidney_deaths": 30
+ }
+}

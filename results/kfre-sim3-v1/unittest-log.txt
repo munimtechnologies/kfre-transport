@@ -1,0 +1,29 @@
+test_doubles_the_cumulative_hazard (kfretransport.test_sim3.TestBaseline.test_doubles_the_cumulative_hazard) ... ok
+test_restores (kfretransport.test_sim3.TestBaseline.test_restores) ... ok
+test_attenuation (kfretransport.test_sim3.TestCorrection.test_attenuation) ... ok
+test_correct (kfretransport.test_sim3.TestCorrection.test_correct) ... ok
+test_curve (kfretransport.test_sim3.TestCorrection.test_curve) ... ok
+test_summarize_scenario (kfretransport.test_sim3.TestCorrection.test_summarize_scenario) ... ok
+test_all_pass (kfretransport.test_sim3.TestGrade.test_all_pass) ... ok
+test_failures (kfretransport.test_sim3.TestGrade.test_failures) ... ok
+test_build_tasks (kfretransport.test_sim3.TestReplicate.test_build_tasks) ... ok
+test_deterministic_and_restores_h0 (kfretransport.test_sim3.TestReplicate.test_deterministic_and_restores_h0) ... ok
+test_cal_scenario (kfretransport.test_sim3.TestScenarios.test_cal_scenario) ... ok
+test_theta_is_g_times_rho (kfretransport.test_sim3.TestScenarios.test_theta_is_g_times_rho) ... ok
+test_bad_parameters (kfretransport.test_sim2.TestGenerator.test_bad_parameters) ... ok
+test_outcomes_are_well_formed (kfretransport.test_sim2.TestGenerator.test_outcomes_are_well_formed) ... ok
+test_recency_without_selection (kfretransport.test_sim2.TestGenerator.test_recency_without_selection) ... ok
+test_scenarios_theta (kfretransport.test_sim2.TestGenerator.test_scenarios_theta) ... ok
+test_threshold_shares (kfretransport.test_sim2.TestGenerator.test_threshold_shares) ... ok
+test_death_is_competing_not_censoring (kfretransport.test_sim2.TestHandSite.test_death_is_competing_not_censoring) ... ok
+test_rows (kfretransport.test_sim2.TestHandSite.test_rows) ... ok
+test_site (kfretransport.test_sim2.TestHandSite.test_site) ... ok
+test_small_replicate_is_deterministic (kfretransport.test_sim2.TestReplicate.test_small_replicate_is_deterministic) ... ok
+test_chi2 (kfretransport.test_sim2.TestSummary.test_chi2) ... ok
+test_grade (kfretransport.test_sim2.TestSummary.test_grade) ... ok
+test_summarize (kfretransport.test_sim2.TestSummary.test_summarize) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 6.691s
+
+OK
